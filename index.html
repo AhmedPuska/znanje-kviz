@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Znanje kviz</title>
+<meta name="claude:search" content="Edukativna igra-kviz na bosanskom jeziku s islamskim pitanjima o Kur'anu, poslanicima i šartima islama. Igrač bira između učenja kroz kartice i kviza na vrijeme s bodovima, nizom tačnih odgovora i najboljim rezultatom. Uz svaki odgovor naveden je izvor (sura i ajet ili broj hadisa). Smaragdno-zelena tema s geometrijskim uzorkom; Uključuje 99 Allahovih imena (Esmaul-husna) sa značenjima i kviz hadisa iz Buharije i Muslima; nalik na trivia ili quiz igru. Ima takmičarski način za više igrača na jednom uređaju, na smjenu, s rang listom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0a1f19);--ink:light-dark(#13241f,#eef4f0);--mut:light-dark(#4d5f59,#a9bdb5);--em:#0e5a47;--em2:light-dark(#e3efe9,#123a30);--gold:#d99a2b;--card:light-dark(#fff,#112c24);--line:light-dark(#d9e3de,#1f4438);--ok:#1c8a5a;--bad:#c2412d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#fff;position:relative;overflow:hidden}
+header svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px;position:relative}
+header .wrap{padding-block:26px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;font-weight:700}
+header p{margin:6px 0 0;color:#d5e9e0;max-width:46ch}
+.best{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;text-align:center}
+.best b{display:block;font-size:28px;color:var(--gold);line-height:1.1}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab{background:var(--em2);color:var(--ink);font-weight:500}
+.tab[aria-pressed=true]{background:var(--em);color:#fff}
+.tab:disabled{opacity:.5;cursor:not-allowed}
+.pri{background:var(--gold);color:#1d1404;font-weight:700;font-size:17px}
+main{padding-bottom:40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px)}
+.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pill{background:var(--em2);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.pill.g{background:var(--gold);color:#1d1404}
+.timer{height:8px;background:var(--em2);border-radius:9px;overflow:hidden;margin-bottom:20px}
+.timer i{display:block;height:100%;background:var(--em);transition:width .25s linear}
+.q{font-size:clamp(21px,3.6vw,28px);line-height:1.25;font-weight:700;margin:0 0 20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:start;font-size:17px;padding:14px 16px}
+.opt:hover:not(:disabled){border-color:var(--em)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:18px;border-inline-start:4px solid var(--gold);padding:10px 14px;background:var(--em2);border-radius:0 12px 12px 0}
+.src{color:var(--mut);font-size:14px;margin-top:4px}
+.row{display:flex;justify-content:flex-end;margin-top:16px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
+.cat{background:var(--bg);border:2px solid var(--line);color:var(--ink);text-align:start;padding:16px}
+.cat b{display:block;font-size:18px}.cat span{color:var(--mut);font-size:14px}
+.cat[aria-pressed=true]{border-color:var(--em);background:var(--em2)}
+.cat:disabled{opacity:.55;cursor:not-allowed}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-top:14px}
+.names div{border:1px solid var(--line);border-radius:12px;padding:8px 12px}.names small{color:var(--mut)}.names b{display:block}
+details{margin-top:22px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px}
+input[type=text]:focus-visible{outline:3px solid var(--gold);border-color:var(--em)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--em2);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 14px}
+.chip.on{background:var(--em);color:#fff}
+h2{font-size:20px;margin:22px 0 6px}
+.who{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1.05;color:var(--em);margin:6px 0 10px}
+:root[data-theme=dark] .who{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .who{color:var(--gold)}}
+.rank{display:grid;gap:8px;margin:16px 0}
+.rk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rk .n{font-weight:700;font-size:20px;color:var(--mut)}.rk.w{border:2px solid var(--gold);background:var(--em2)}.rk.w .n{color:var(--gold)}
+.rk .bar{height:6px;background:var(--em2);border-radius:6px;margin-top:4px;overflow:hidden}.rk .bar i{display:block;height:100%;background:var(--em)}
+.rk .p{font-size:22px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}
+.lnk{background:none;color:var(--bad);min-height:36px;padding:4px 8px}
+.fc{border-radius:20px;overflow:hidden;border:2px solid var(--em);margin-top:14px;min-height:260px;display:flex;flex-direction:column}
+.fc .ft{background:var(--em);color:#fff;padding:20px 22px}.fc .ft span{color:#cfe5dc;font-size:14px}.fc .ft .q{color:#fff;margin:6px 0 0}
+.fc .fbk{background:var(--card);padding:20px 22px;flex:1}.fc .fbk p{margin:8px 0 0}
+.fc .ft .sub{margin:6px 0 0;color:#f3c97a;font-size:18px;font-weight:500}
+.hx{font-size:19px;line-height:1.5;margin:0 0 10px!important}
+.llist .la{font-size:17px!important}
+.fc .ans{font-size:24px;font-weight:700;color:var(--em);line-height:1.25}
+:root[data-theme=dark] .fc .ans{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fc .ans{color:var(--gold)}}
+.llist{display:grid;gap:10px;margin-top:14px}
+.llist article{border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.llist .lq{font-weight:700;margin:0;font-size:17px}.llist .lq span{color:var(--mut);font-weight:500}
+.llist .la{margin:6px 0 0;font-size:19px;font-weight:700;color:var(--em)}
+:root[data-theme=dark] .llist .la{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .llist .la{color:var(--gold)}}
+.llist .le{margin:4px 0 0}
+.mi{border-inline-start:5px solid var(--bad)!important}
+.tag{display:inline-block;margin-top:6px;font-size:13px;background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px}
+.lc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.big{font-size:56px;font-weight:700;color:var(--em);line-height:1}
+:root[data-theme=dark] .big{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--gold)}}
+.card{perspective:1000px;min-height:240px;cursor:pointer}
+.ci{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.card.f .ci{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.front{background:var(--em);color:#fff}.front .q{color:#fff;margin:0}
+.back{background:var(--card);border:2px solid var(--em);transform:rotateY(180deg)}
+.back .ans{font-size:24px;font-weight:700;color:var(--em)}
+.hint{color:#cfe5dc;font-size:14px;margin-top:12px}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.note{color:var(--mut);font-size:14px;margin-top:22px}
+ul.rev{padding:0;list-style:none;margin:18px 0 0;display:grid;gap:8px}
+ul.rev li{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+ul.rev li.x{border-inline-start:5px solid var(--bad)}ul.rev li.v{border-inline-start:5px solid var(--ok)}
+@media(prefers-reduced-motion:reduce){.ci,.timer i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="15" y="15" width="30" height="30"/><rect x="15" y="15" width="30" height="30" transform="rotate(45 30 30)"/><circle cx="30" cy="30" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+<div class="wrap">
+<div><h1>Znanje kviz</h1><p>Uči, igraj i provjeri znanje. Osnove islama, 99 Allahovih lijepih imena i hadisi iz Buharije i Muslima. Uz svaki odgovor stoji izvor.</p></div>
+<div class="best">Najbolji rezultat<b id="best">0</b></div>
+</div>
+</header>
+<main class="wrap">
+<nav>
+<button class="tab" data-m="kviz">Kviz</button>
+<button class="tab" data-m="tak">Takmičenje</button>
+<button class="tab" data-m="uci">Učenje</button>
+<button class="tab" data-m="igr">Igrači</button>
+</nav>
+<section id="view" class="panel" aria-live="polite"></section>
+<p class="note">Napredak igrača čuva se u ovom pregledniku na ovom uređaju. Pitanja su probni uzorak. Prije javnog korištenja neka ih pregleda stručna osoba (imam ili profesor iz medrese). Brojevi hadisa navedeni su po uobičajenoj numeraciji (Buhari: Fath al-Bari, Muslim: Abdulbaki). Broj od 99 imena potvrđen je kod Buharije (2736) i Muslima (2677), a sam popis imena prenosi Tirmizi (3507); učenjaci se razilaze je li popis dio hadisa, pa se u nekim zbirkama poneko ime razlikuje.</p>
+</main>
+<script>
+{
+const Q=[
+["Koliko sura ima Kur'an?","114",["99","114","120","110"],"Kur'an ima 114 sura, od El-Fatihe do En-Nasa.","Mushaf, standardni redoslijed sura"],
+["Koja je prva sura u Mushafu?","El-Fatiha",["El-Bekare","El-Fatiha","El-Alek","El-Ihlas"],"El-Fatiha (Pristup) je prva sura po redoslijedu u Mushafu.","Kur'an, sura 1"],
+["Koja je najduža sura u Kur'anu?","El-Bekare",["Ali Imran","En-Nisa","El-Bekare","Jasin"],"El-Bekare (Krava) ima 286 ajeta i najduža je sura.","Kur'an, sura 2"],
+["Koliko ajeta ima sura El-Fatiha?","7",["5","7","6","10"],"El-Fatiha ima sedam ajeta.","Kur'an, sura 1"],
+["Koja je posljednja sura u Mushafu?","En-Nas",["El-Felek","En-Nas","El-Ihlas","El-Kevser"],"En-Nas (Ljudi) je 114. i posljednja sura.","Kur'an, sura 114"],
+["Koliko ajeta ima sura El-Ihlas?","4",["3","4","5","7"],"El-Ihlas ima četiri ajeta.","Kur'an, sura 112"],
+["Koja sura ne počinje s Bismillom?","Et-Tevba",["Et-Tevba","El-Enfal","Junus","Hud"],"Et-Tevba je jedina sura koja ne počinje s Bismillom.","Kur'an, sura 9"],
+["Koja sura nosi ime po ženi?","Merjem",["Merjem","Hadždž","En-Nisa","Taha"],"Sura Merjem nazvana je po Merjemi, majci Isaa a.s.","Kur'an, sura 19"],
+["U kojoj se suri nalazi Ajetul-kursija?","El-Bekare",["Ali Imran","El-Bekare","El-Kehf","Jasin"],"Ajetul-kursija je 255. ajet sure El-Bekare.","Kur'an 2:255"],
+["Na koliko dijelova (džuzova) je podijeljen Kur'an?","30",["20","30","40","60"],"Kur'an je radi učenja podijeljen na 30 džuzova.","Mushaf, podjela na džuzove"],
+["Na koliko je temelja izgrađen islam?","5",["4","5","6","7"],"Šehadet, namaz, zekat, post ramazana i hadž.","Buhari br. 8; Muslim br. 16"],
+["Koliko je imanskih šarta?","6",["5","6","7","4"],"Vjerovanje u Allaha, meleke, knjige, poslanike, Sudnji dan i kader.","Muslim br. 8 (hadis o Džibrilu)"],
+["U kojem mjesecu se posti obavezni post?","Ramazan",["Redžep","Šaban","Ramazan","Muharrem"],"Ramazan je mjesec u kojem je počelo objavljivanje Kur'ana i u kojem se posti.","Kur'an 2:185"],
+["Od koliko je mjeseci bolja noć Kadr?","1000",["100","1000","70","10"],"Lejletul-kadr je bolja od hiljadu mjeseci.","Kur'an 97:3"],
+["Koliko je dnevnih obaveznih (farz) namaza?","5",["3","5","7","2"],"Pet dnevnih namaza propisano je u noći Miradža.","Buhari br. 349; Muslim br. 162"],
+["Koji su prvi objavljeni ajeti Kur'ana?","Početak sure El-Alek",["Početak sure El-Alek","Sura El-Fatiha","Ajetul-kursija","Sura El-Muddessir"],"Prvo je objavljeno „Čitaj, u ime Gospodara tvoga…“","Kur'an 96:1-5; Buhari br. 3; Muslim br. 160"],
+["Prema kojem mjestu se muslimani okreću u namazu?","Kaba u Mekki",["Mesdžidul-Aksa","Kaba u Mekki","Poslanikova džamija u Medini","Brdo Arefat"],"Kibla je Mesdžidul-haram, odnosno Kaba.","Kur'an 2:144"],
+["Šta se uzima prije namaza da bi se postigla čistoća?","Abdest",["Abdest","Zekat","Itikaf","Sadaka"],"Ajet opisuje pranje lica, ruku do laktova, potiranje glave i pranje nogu.","Kur'an 5:6"],
+["Koji je poslanik bio u utrobi velike ribe?","Junus a.s.",["Musa a.s.","Junus a.s.","Nuh a.s.","Jusuf a.s."],"Junusa a.s. progutala je velika riba, pa se pokajao Allahu.","Kur'an 37:139-144"],
+["Koji su poslanici podigli temelje Kabe?","Ibrahim i Ismail a.s.",["Adem i Šit a.s.","Ibrahim i Ismail a.s.","Musa i Harun a.s.","Davud i Sulejman a.s."],"Ibrahim i Ismail a.s. podizali su temelje Kabe uz dovu.","Kur'an 2:127"],
+["Koja je knjiga data Davudu a.s.?","Zebur",["Tevrat","Indžil","Zebur","Suhufi"],"„…a Davudu smo dali Zebur.“","Kur'an 4:163"],
+["Koja je knjiga data Isau a.s.?","Indžil",["Indžil","Zebur","Tevrat","Kur'an"],"Isau, sinu Merjeminom, dat je Indžil.","Kur'an 57:27"],
+["Ko je pečat (posljednji) poslanika?","Muhammed a.s.",["Isa a.s.","Muhammed a.s.","Ibrahim a.s.","Musa a.s."],"Muhammed a.s. je Allahov Poslanik i pečat vjerovjesnika.","Kur'an 33:40"],
+["Iz kojeg grada u koji je Poslanik a.s. učinio hidžru?","Iz Mekke u Medinu",["Iz Medine u Mekku","Iz Mekke u Medinu","Iz Mekke u Taif","Iz Mekke u Abesiniju"],"Hidžra iz Mekke u Medinu početak je hidžretskog kalendara.","Buhari br. 3905"]
+];
+const H=[
+["Kojim hadisom počinje Buharijev Sahih?","„Djela se vrednuju prema namjerama”",["„Djela se vrednuju prema namjerama”","„Čistoća je pola imana”","„Ne ljuti se”","„Vjera je savjet”"],"„Djela se vrednuju samo prema namjerama i svakome pripada ono što je naumio.”","Buhari br. 1; Muslim br. 1907"],
+["Dopuni hadis: „Niko od vas neće istinski vjerovati dok ne bude želio svom bratu…”","…ono što želi sebi",["…ono što želi sebi","…dug život","…veliko bogatstvo","…dobro zdravlje"],"Potpun iman znači željeti bratu dobro kao i sebi.","Buhari br. 13; Muslim br. 45"],
+["Musliman je onaj od čijeg su … sigurni drugi muslimani.","jezika i ruke",["jezika i ruke","imetka","pogleda","komšiluka"],"„Musliman je onaj od čijeg su jezika i ruke sigurni muslimani.”","Buhari br. 10; Muslim br. 41"],
+["Ko vjeruje u Allaha i Sudnji dan, neka…","govori dobro ili šuti",["govori dobro ili šuti","posti ponedjeljkom","uči Kur'an svaki dan","obavi hadž"],"Hadis podučava čuvanju jezika.","Buhari br. 6018; Muslim br. 47"],
+["Šta je Poslanik a.s. više puta ponovio čovjeku koji je tražio savjet?","„Ne ljuti se”",["„Ne ljuti se”","„Posti”","„Daj sadaku”","„Uči Kur'an”"],"Čovjek je više puta tražio savjet, a Poslanik a.s. je svaki put odgovorio: „Ne ljuti se.”","Buhari br. 6116"],
+["Ko je najbolji među vama prema hadisu?","Ko nauči Kur'an i druge podučava",["Ko nauči Kur'an i druge podučava","Ko najviše posti","Ko ima najviše imetka","Ko je najstariji"],"„Najbolji od vas je onaj ko nauči Kur'an i druge ga podučava.”","Buhari br. 5027"],
+["Dopuni: „Čistoća je … imana.”","pola",["pola","trećina","četvrtina","temelj"],"„Čistoća je pola imana.”","Muslim br. 223"],
+["Šta je, prema hadisu, lijepa riječ?","Sadaka",["Sadaka","Dova","Šehadet","Zikr"],"„Lijepa riječ je sadaka.”","Buhari br. 2989; Muslim br. 1009"],
+["Ko posti ramazan iz vjerovanja i nadajući se nagradi, njemu će…","biti oprošteni prethodni grijesi",["biti oprošteni prethodni grijesi","biti udvostručena opskrba","biti ispunjene sve dove","biti olakšan hadž"],"Nagrada je oprost prethodnih grijeha.","Buhari br. 38; Muslim br. 760"],
+["Namaz u džematu vrjedniji je od pojedinačnog za koliko stepeni?","27",["10","27","70","100"],"Zajednički namaz vrjedniji je za dvadeset sedam stepeni.","Buhari br. 645; Muslim br. 650"],
+["Allah ne gleda u vaša tijela ni likove, nego gleda u vaša…","srca i djela",["srca i djela","imetke","porijekla","godine"],"„…nego gleda u vaša srca i vaša djela.”","Muslim br. 2564"],
+["Ko ukaže na dobro, ima nagradu…","kao onaj ko ga učini",["kao onaj ko ga učini","upola manju","samo na dunjaluku","nikakvu"],"„Ko ukaže na dobro, ima nagradu kao onaj ko ga učini.”","Muslim br. 1893"],
+["Kad čovjek umre, prestaju mu djela osim koliko stvari?","3",["2","3","5","7"],"Trajna sadaka, korisno znanje i dobro dijete koje dovi za njega.","Muslim br. 1631"],
+["Ko je jak prema hadisu?","Onaj ko se savlada u srdžbi",["Onaj ko se savlada u srdžbi","Onaj ko obara ljude u hrvanju","Onaj ko ima najviše vojske","Onaj ko najviše posti"],"„Nije jak onaj ko obara, nego onaj ko se savlada kad se rasrdi.”","Buhari br. 6114; Muslim br. 2609"],
+["Dopuni: „Ko ne bude milostiv…”","prema njemu neće biti milosti",["prema njemu neće biti milosti","neće imati prijatelja","izgubit će imetak","neće biti sretan"],"Milost prema drugima uzrok je Allahove milosti.","Buhari br. 6013; Muslim br. 2319"],
+["Koliko imena Allah ima prema hadisu?","99",["99","100","70","1000"],"„Allah ima devedeset devet imena, stotinu manje jedno; ko ih pobroji, ući će u Džennet.”","Buhari br. 2736; Muslim br. 2677"],
+["Dopuni: „Halal je jasan i … je jasan.”","haram",["haram","sunnet","mekruh","farz"],"Između njih su sumnjive stvari koje mnogi ljudi ne znaju.","Buhari br. 52; Muslim br. 1599"],
+["Poslanik a.s. je rekao: „Vjera je …”","savjet (nasiha)",["savjet (nasiha)","namaz","znanje","strpljenje"],"„Vjera je savjet”, za Allaha, Njegovu Knjigu, Poslanika, vođe muslimana i sve muslimane.","Muslim br. 55"],
+["Kojim hadisom završava Buharijev Sahih?","„Dvije riječi lahke na jeziku, teške na vagi”",["„Dvije riječi lahke na jeziku, teške na vagi”","„Djela se vrednuju prema namjerama”","„Ne ljuti se”","„Čistoća je pola imana”"],"Te dvije riječi su: Subhanallahi ve bihamdihi, subhanallahil-azim.","Buhari br. 7563; Muslim br. 2694"],
+["Prema hadisu, stid je ogranak…","imana",["imana","namaza","zekata","posta"],"„…a stid je ogranak imana.”","Buhari br. 9; Muslim br. 35"],
+["Koja su djela Allahu najdraža?","Stalna, makar bila mala",["Stalna, makar bila mala","Najveća, makar rijetka","Ona koja ljudi vide","Samo ona u ramazanu"],"„Allahu su najdraža djela ona koja su stalna, makar bila mala.”","Buhari br. 6464; Muslim br. 783"],
+["Dopuni: „Olakšavajte, a ne…”","otežavajte",["otežavajte","odgađajte","zaboravljajte","šutite"],"„…radujte, a ne odbijajte.”","Buhari br. 69; Muslim br. 1734"],
+["Ko je sakupio zbirku Sahih el-Buhari?","Muhammed ibn Ismail el-Buhari",["Muhammed ibn Ismail el-Buhari","Muslim ibn el-Hadždžadž","Ebu Davud","Imam Malik"],"Imam Buhari (umro 256. h.g.) sakupio je najpoznatiju zbirku vjerodostojnih hadisa.","Nauka o hadisu"],
+["Ko je sakupio zbirku Sahih Muslim?","Muslim ibn el-Hadždžadž",["Muslim ibn el-Hadždžadž","Muhammed ibn Ismail el-Buhari","Et-Tirmizi","En-Nesai"],"Imam Muslim (umro 261. h.g.) bio je učenik imama Buharije.","Nauka o hadisu"],
+["Šta je Poslanik a.s. rekao o onome ko vara druge?","„Ko nas vara, nije od nas”",["„Ko nas vara, nije od nas”","„Njemu će se oprostiti”","„Neka dadne sadaku”","„Neka posti tri dana”"],"Varanje u trgovini i odnosima nije dio ponašanja muslimana.","Muslim br. 101"],
+["Čuvajte se sumnjičenja (zanna), jer je ono…","najlažniji govor",["najlažniji govor","pola grijeha","put do bogatstva","znak mudrosti"],"„Čuvajte se sumnjičenja, jer je sumnjičenje najlažniji govor.”","Buhari br. 6064; Muslim br. 2563"],
+["Šta je Poslanik a.s. preporučio da bismo se međusobno voljeli?","Širenje selama",["Širenje selama","Davanje poklona","Zajednički post","Putovanje"],"„Hoćete li da vas uputim na nešto što, kad uradite, zavoljet ćete se? Širite selam među sobom.”","Muslim br. 54"],
+["Koliko je prava musliman dužan prema muslimanu prema hadisu?","5",["3","5","7","10"],"Odgovoriti na selam, obići bolesnog, ispratiti dženazu, odazvati se pozivu i nazdraviti onome ko kihne.","Buhari br. 1240; Muslim br. 2162"],
+["Džennet je okružen neugodnostima, a Vatra je okružena…","strastima",["strastima","tamom","vodom","melekima"],"Put do Dženneta traži trud, a strasti vode prema Vatri.","Buhari br. 6487; Muslim br. 2822"],
+["Ko krene putem tražeći znanje, Allah će mu olakšati put…","do Dženneta",["do Dženneta","do bogatstva","do vlasti","do Mekke"],"Traženje znanja je put koji vodi u Džennet.","Muslim br. 2699"],
+["Prema hadisu, svaki dobar postupak je…","sadaka",["sadaka","farz","sunnet","zekat"],"„Svako dobro djelo je sadaka.”","Buhari br. 6021; Muslim br. 1005"],
+["Koja je ruka bolja prema hadisu?","Gornja, ona koja daje",["Gornja, ona koja daje","Donja, ona koja uzima","Desna ruka","Obje su iste"],"„Gornja ruka je bolja od donje”: ruka koja daje bolja je od ruke koja traži.","Buhari br. 1429; Muslim br. 1033"],
+["Koliko će vrsta ljudi Allah zakloniti Svojom hladovinom na Sudnjem danu?","7",["3","5","7","10"],"Među njima su pravedni vladar, mladić odgojen u ibadetu i čovjek čije je srce vezano za džamiju.","Buhari br. 660; Muslim br. 1031"],
+["Šta je, prema hadisu, granica između čovjeka i širka i kufra?","Ostavljanje namaza",["Ostavljanje namaza","Ostavljanje posta","Neplaćanje zekata","Neobavljanje hadža"],"„Između čovjeka i širka i kufra je ostavljanje namaza.”","Muslim br. 82"],
+["Ko su najbolji među vama prema hadisu?","Oni najljepšeg ahlaka",["Oni najljepšeg ahlaka","Najbogatiji","Najstariji","Oni iz najpoznatijih porodica"],"„Najbolji od vas su oni koji imaju najljepši ahlak.”","Buhari br. 3559; Muslim br. 2321"],
+["Vjernik je prema vjerniku kao…","građevina čiji dijelovi jedni druge podupiru",["građevina čiji dijelovi jedni druge podupiru","dva brda","more i rijeka","sunce i mjesec"],"Poslanik a.s. je pritom isprepleo prste.","Buhari br. 481; Muslim br. 2585"],
+["Vjernici su u međusobnoj ljubavi i samilosti kao…","jedno tijelo",["jedno tijelo","jedna porodica bez starješine","dvije ruke","jedna vojska"],"Kad jedan dio tijela oboli, cijelo tijelo bdije i grozniči.","Buhari br. 6011; Muslim br. 2586"],
+["Koja su mjesta Allahu najdraža?","Džamije",["Džamije","Pijace","Planine","Kuće"],"„Allahu su najdraža mjesta džamije, a najmrža pijace.”","Muslim br. 671"],
+["Šta bi Poslanik a.s. naredio pri svakom namazu da nije bilo teško njegovom ummetu?","Misvak",["Misvak","Gusul","Dodatni post","Sadaku"],"„Da ne otežam svom ummetu, naredio bih im misvak pri svakom namazu.”","Buhari br. 887; Muslim br. 252"],
+["Šta Allah sagradi onome ko sagradi džamiju radi Allaha?","Kuću u Džennetu",["Kuću u Džennetu","Veliki imetak","Dug život","Lijepo ime"],"„Ko sagradi džamiju radi Allaha, Allah će mu sagraditi sličnu u Džennetu.”","Buhari br. 450; Muslim br. 533"],
+["Koja su dva ajeta dovoljna onome ko ih prouči noću?","Posljednja dva ajeta sure El-Bekare",["Posljednja dva ajeta sure El-Bekare","Prva dva ajeta sure El-Bekare","Ajetul-kursija i El-Fatiha","Posljednja dva ajeta sure Jasin"],"„Ko noću prouči posljednja dva ajeta sure El-Bekare, bit će mu dovoljna.”","Buhari br. 5009; Muslim br. 807"],
+["Sura El-Ihlas po vrijednosti je jednaka…","trećini Kur'ana",["trećini Kur'ana","polovini Kur'ana","cijelom Kur'anu","jednom džuzu"],"Poslanik a.s. je rekao da „Kul huvallahu ehad” vrijedi koliko trećina Kur'ana.","Buhari br. 5013; Muslim br. 811"],
+["Šta sadaka čini s imetkom prema hadisu?","Ne umanjuje ga",["Ne umanjuje ga","Prepolovi ga","Umanji ga za desetinu","Ništa se ne zna"],"„Sadaka ne umanjuje imetak.”","Muslim br. 2588"],
+["Ko neće ući u Džennet prema hadisu?","Onaj ko prekida rodbinske veze",["Onaj ko prekida rodbinske veze","Onaj ko mnogo putuje","Onaj ko je siromašan","Onaj ko malo govori"],"Prekidanje rodbinskih veza je veliki grijeh.","Buhari br. 5984; Muslim br. 2556"],
+["Šta treba činiti onaj ko želi da mu se proširi opskrba i produži život?","Održavati rodbinske veze",["Održavati rodbinske veze","Mnogo putovati","Raditi noću","Šutjeti"],"„Ko želi da mu se proširi opskrba i produži život, neka održava rodbinske veze.”","Buhari br. 5986; Muslim br. 2557"],
+["Koja su „dva hladna namaza” za koja je obećan Džennet?","Sabah i ikindija",["Sabah i ikindija","Podne i akšam","Jacija i vitr","Bajram-namazi"],"„Ko klanja dva hladna namaza, ući će u Džennet.”","Buhari br. 574; Muslim br. 635"],
+["Ko vidi nešto loše, neka ga promijeni rukom, ako ne može jezikom, a ako ne može…","srcem",["srcem","šutnjom","bijegom","postom"],"Promjena srcem je najslabiji stepen imana.","Muslim br. 49"],
+["Dopuni: „Allah je lijep i voli…”","ljepotu",["ljepotu","bogatstvo","snagu","tišinu"],"„Allah je lijep i voli ljepotu.”","Muslim br. 91"],
+["Koji je najbolji dan u kojem izlazi sunce?","Petak (džuma)",["Petak (džuma)","Ponedjeljak","Dan Arefata","Subota"],"„Najbolji dan u kojem izlazi sunce je petak.”","Muslim br. 854"],
+["Ko kaže „Subhanallahi ve bihamdihi” sto puta u danu, šta mu se oprašta?","Grijesi, makar bili kao morska pjena",["Grijesi, makar bili kao morska pjena","Samo grijesi tog dana","Samo mali grijesi","Ništa, to je samo zikr"],"„…bit će mu oprošteni grijesi, makar ih bilo kao morske pjene.”","Buhari br. 6405; Muslim br. 2691"]
+];
+const NM=[["Allah","Vlastito ime Uzvišenog Boga"],["Er-Rahman","Milostivi"],["Er-Rahim","Samilosni"],["El-Melik","Vladar"],["El-Kuddus","Sveti, čist od svake mahane"],["Es-Selam","Onaj koji daje mir i spas"],["El-Mu'min","Onaj koji daje sigurnost"],["El-Muhejmin","Onaj koji nad svim bdije"],["El-Aziz","Silni"],["El-Džebbar","Onaj čijoj se volji sve pokorava"],["El-Mutekebbir","Onaj kome pripada veličina"],["El-Halik","Stvoritelj"],["El-Bari","Onaj koji iz ničega stvara"],["El-Musavvir","Onaj koji oblik daje"],["El-Gaffar","Onaj koji mnogo prašta"],["El-Kahhar","Onaj koji sve nadvladava"],["El-Vehhab","Darovatelj"],["Er-Rezzak","Opskrbitelj"],["El-Fettah","Onaj koji otvara i presuđuje"],["El-Alim","Sveznajući"],["El-Kabid","Onaj koji uskraćuje"],["El-Basit","Onaj koji obilno daje"],["El-Hafid","Onaj koji spušta"],["Er-Rafi'","Onaj koji uzdiže"],["El-Muizz","Onaj koji daje čast"],["El-Muzill","Onaj koji ponižava"],["Es-Semi'","Onaj koji sve čuje"],["El-Besir","Onaj koji sve vidi"],["El-Hakem","Sudija"],["El-Adl","Pravedni"],["El-Latif","Dobrostivi, koji zna i najsitnije"],["El-Habir","Onaj koji je o svemu obaviješten"],["El-Halim","Blagi"],["El-Azim","Veličanstveni"],["El-Gafur","Onaj koji prašta"],["Eš-Šekur","Onaj koji nagrađuje i malo djelo"],["El-Alijj","Uzvišeni"],["El-Kebir","Veliki"],["El-Hafiz","Čuvar"],["El-Mukit","Onaj koji sve održava i hrani"],["El-Hasib","Onaj koji je dovoljan i svodi račun"],["El-Dželil","Onaj koji posjeduje uzvišenost"],["El-Kerim","Plemeniti"],["Er-Rekib","Onaj koji nadzire"],["El-Mudžib","Onaj koji se odaziva dovi"],["El-Vasi'","Sveobuhvatni"],["El-Hakim","Mudri"],["El-Vedud","Onaj koji voli svoje robove"],["El-Medžid","Slavni"],["El-Ba'is","Onaj koji proživljava"],["Eš-Šehid","Svjedok"],["El-Hakk","Istina"],["El-Vekil","Onaj kome se sve povjerava"],["El-Kavijj","Jaki"],["El-Metin","Čvrsti"],["El-Velijj","Zaštitnik"],["El-Hamid","Hvaljeni"],["El-Muhsi","Onaj koji sve zna na broj"],["El-Mubdi'","Onaj koji prvi put stvara"],["El-Muid","Onaj koji ponovo vraća"],["El-Muhji","Onaj koji oživljava"],["El-Mumit","Onaj koji usmrćuje"],["El-Hajj","Živi"],["El-Kajjum","Onaj koji sve održava"],["El-Vadžid","Onaj koji ništa ne oskudijeva"],["El-Madžid","Sveslavni"],["El-Vahid","Jedini"],["Es-Samed","Onaj kome se sve obraća"],["El-Kadir","Svemoćni"],["El-Muktedir","Onaj koji ima potpunu moć"],["El-Mukaddim","Onaj koji daje prednost"],["El-Muahhir","Onaj koji odgađa"],["El-Evvel","Prvi"],["El-Ahir","Posljednji"],["Ez-Zahir","Očiti"],["El-Batin","Skriveni"],["El-Vali","Upravitelj"],["El-Muteali","Svevišnji"],["El-Berr","Dobročinitelj"],["Et-Tevvab","Onaj koji prima pokajanje"],["El-Muntekim","Onaj koji kažnjava"],["El-Afuvv","Onaj koji briše grijehe"],["Er-Rauf","Sažaljivi"],["Malikul-mulk","Vlasnik svake vlasti"],["Zul-dželali vel-ikram","Posjednik veličanstva i plemenitosti"],["El-Muksit","Pravični"],["El-Džami'","Onaj koji sakuplja"],["El-Ganijj","Neovisni"],["El-Mugni","Onaj koji obogaćuje"],["El-Mani'","Onaj koji sprečava"],["Ed-Darr","Onaj koji daje štetu po Svojoj mudrosti"],["En-Nafi'","Onaj koji daje korist"],["En-Nur","Svjetlo"],["El-Hadi","Onaj koji upućuje"],["El-Bedi'","Tvorac bez uzora"],["El-Baki","Vječni"],["El-Varis","Onaj koji sve nasljeđuje"],["Er-Rešid","Onaj koji sve pravilno usmjerava"],["Es-Sabur","Strpljivi"]];
+const NSRC="Broj imena: Buhari br. 2736, Muslim br. 2677; popis: Tirmizi br. 3507";
+const NMQ=NM.slice(1).map((x,i)=>i+1);
+const CATS=[["isl","Osnove islama","Kur'an, šarti, poslanici",1],["ime","Allahova lijepa imena","99 imena i njihova značenja",1],["had","Hadisi","Buhari i Muslim",1],["mix","Sve oblasti","Mješovita pitanja",1],["geo","Geografija","Uskoro",0],["mat","Matematika","Uskoro",0]];
+const N=10,T=20;
+const $=i=>document.getElementById(i),v=$('view');
+const store={get(k,d){try{const x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
+let best=store.get('zk-best',0);
+$('best').textContent=best;
+let S={lv:store.get('zk-view','kartice'),n:N,lq:'',lm:false,li:0,mode:'kviz',stage:'start',cat:'isl',name:store.get('zk-name',''),items:[],i:0,score:0,streak:0,right:0,log:[],li:0,lorder:[],lcat:''};
+let C={stage:'setup',players:[],per:5,cat:'isl',items:[],i:0};
+let tick=null,left=T,answered=false,delArm='',arm='';
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fromArr=q=>({k:q[0],q:q[0],a:q[1],o:shuf(q[2]),e:q[3],s:q[4]});
+function nameQ(i){
+const [n,m]=NM[i],others=shuf(NMQ.filter(j=>j!==i)).slice(0,3);
+return Math.random()<.5
+?{k:'ime:'+i,q:`Šta znači ime ${n}?`,a:m,o:shuf([m,...others.map(j=>NM[j][1])]),e:`${n}: ${m}.`,s:NSRC}
+:{k:'ime:'+i,q:`Koje Allahovo ime znači „${m}”?`,a:n,o:shuf([n,...others.map(j=>NM[j][0])]),e:`${n}: ${m}.`,s:NSRC};
+}
+function pool(c){
+if(c=='ime')return NMQ.map(i=>()=>nameQ(i));
+if(c=='isl')return Q.map(q=>()=>fromArr(q));
+if(c=='had')return H.map(q=>()=>fromArr(q));
+return [...pool('isl'),...pool('had'),...shuf(pool('ime')).slice(0,24)];
+}
+function build(c,n){const p=pool(c),out=[];let b=[];while(out.length<n){if(!b.length)b=shuf(p);out.push(b.pop()())}return out}
+const getMiss=()=>store.get('zk-miss',[]);
+function markMiss(k,ok){if(!k)return;const m=new Set(getMiss());ok?m.delete(k):m.add(k);store.set('zk-miss',[...m])}
+function fromKey(k){if(k.startsWith('ime:'))return nameQ(+k.slice(4));const q=Q.find(x=>x[0]==k)||H.find(x=>x[0]==k);return q?fromArr(q):null}
+const catName=c=>CATS.find(x=>x[0]==c)[1];
+
+/* profili igrača */
+const loadP=()=>store.get('zk-players',{});
+function saveResult(name,score,right,total,win){
+name=name.trim();if(!name)return;
+const P=loadP(),p=P[name]||{g:0,pts:0,best:0,r:0,a:0,w:0,last:''};
+p.g++;p.pts+=score;p.best=Math.max(p.best,score);p.r+=right;p.a+=total;if(win)p.w++;
+const d=new Date();p.last=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}.`;
+P[name]=p;store.set('zk-players',P);
+}
+
+function ctrl(){
+const t=S.mode=='tak';
+const b=(id,l)=>`<button class="tab" id="${id}">${arm==id?'Sigurno? Dodirni ponovo':l}</button>`;
+return `<div class="chips" style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px">${t?b('cBack','← Nazad na postavke')+b('cRe','↺ Počni ispočetka'):b('cBack','← Prekini kviz')+b('cRe','↺ Počni ispočetka')}</div>`;
+}
+function bindCtrl(){
+const t=S.mode=='tak';
+const act=(id,fn)=>{const e=$(id);if(e)e.onclick=()=>{if(arm!==id){arm=id;render();setTimeout(()=>{if(arm===id){arm='';render()}},4000);return}arm='';clearInterval(tick);left=T;answered=false;fn();render()}};
+act('cBack',()=>{if(t)C.stage='setup';else S.stage='start'});
+act('cRe',()=>{if(t){tStart();return}Object.assign(S,{saved:0,stage:'play',items:build(S.cat,N),n:N,i:0,score:0,streak:0,right:0,log:[]})});
+}
+function tabs(){document.querySelectorAll('nav .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.mode))}
+function render(){
+tabs();clearInterval(tick);
+if(S.mode=='uci')return learn();
+if(S.mode=='igr')return players();
+if(S.mode=='tak')return C.stage=='setup'?tSetup():C.stage=='ready'?tReady():C.stage=='play'?play():tEnd();
+S.stage=='start'?start():S.stage=='play'?play():end();
+}
+function catBtns(sel){return `<div class="cats">${CATS.map(c=>`<button class="cat" data-c="${c[0]}" aria-pressed="${sel==c[0]}" ${c[3]?'':'disabled'}><b>${c[1]}</b><span>${c[2]}</span></button>`).join('')}</div>`}
+
+/* solo */
+function start(){
+const names=Object.keys(loadP());
+v.innerHTML=`<p class="q" style="margin-bottom:6px">Izaberi oblast i kreni</p><p style="color:var(--mut);margin:0">${N} pitanja, ${T} sekundi po pitanju. Brži odgovor donosi više bodova, a od trećeg tačnog odgovora zaredom bodovi se udvostručuju.</p>
+${catBtns(S.cat)}
+<label for="nm" style="font-weight:500">Tvoje ime, da se prati napredak (nije obavezno)</label>
+<div class="add"><input type="text" id="nm" list="nml" maxlength="24" value="${esc(S.name)}" placeholder="npr. Amina"><datalist id="nml">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+<button class="pri" id="go">Počni kviz</button>${getMiss().length?` <button class="tab" id="miss">Ponovi greške (${getMiss().length})</button>`:''}`;
+v.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;S.name=$('nm').value;render()});
+$('go').onclick=()=>{S.name=$('nm').value.trim();store.set('zk-name',S.name);Object.assign(S,{saved:0,stage:'play',items:build(S.cat,N),i:0,score:0,streak:0,right:0,log:[]});S.n=N;left=T;answered=false;render()};
+if($('miss'))$('miss').onclick=()=>{S.name=$('nm').value.trim();store.set('zk-name',S.name);const it=shuf(getMiss()).map(fromKey).filter(Boolean).slice(0,N);if(!it.length)return;Object.assign(S,{saved:0,stage:'play',items:it,n:it.length,i:0,score:0,streak:0,right:0,log:[],cat:S.cat});left=T;answered=false;render()};
+}
+function end(){
+const rec=S.score>best;if(rec){best=S.score;store.set('zk-best',best);$('best').textContent=best}
+if(!S.saved){saveResult(S.name,S.score,S.right,S.n,false);S.saved=1}
+v.innerHTML=`<p style="margin:0;color:var(--mut)">${rec?'Novi najbolji rezultat!':'Kraj kviza · '+esc(catName(S.cat))}${S.name?' · '+esc(S.name):''}</p><div class="big">${S.score}</div><p>Tačnih odgovora: <b>${S.right} od ${S.n}</b></p>
+<button class="pri" id="again">Igraj ponovo</button> <button class="tab" id="toL">Pogledaj sve odgovore</button>${S.right<S.n?' <button class="tab" id="redo">Ponovi pogrešne</button>':''}
+${review(S.log)}`;
+$('again').onclick=()=>{S.stage='start';S.saved=0;render()};
+if($('redo'))$('redo').onclick=()=>{const it=S.items.filter((q,i)=>!S.log[i][3]).map(q=>q.k).map(fromKey).filter(Boolean);Object.assign(S,{saved:0,stage:'play',items:it,n:it.length,i:0,score:0,streak:0,right:0,log:[]});left=T;answered=false;render()};$('toL').onclick=()=>{S.mode='uci';render()};
+}
+const review=log=>`<ul class="rev">${log.map(l=>`<li class="${l[3]?'v':'x'}">${esc(l[0])}<br><b>${esc(l[1])}</b>${l[3]?'':` <span style="color:var(--mut)">· odgovor: ${esc(l[2]??'bez odgovora')}</span>`}</li>`).join('')}</ul>`;
+
+/* zajedničko pitanje */
+function cur(){
+if(S.mode=='tak'){const P=C.players.length,p=C.players[C.i%P];return{who:p,q:C.items[C.i],hud:`<span class="pill g">${esc(p.n)}</span><span class="pill">Pitanje ${Math.floor(C.i/P)+1}/${C.per}</span>`}}
+return{who:S,q:S.items[S.i],hud:`<span class="pill">${esc(catName(S.cat))}</span><span class="pill">Pitanje ${S.i+1}/${S.n}</span>`};
+}
+function play(){
+const {who,q,hud}=cur();
+v.innerHTML=`<div class="hud">${hud}<span class="pill">Bodovi: <b id="sc">${who.score}</b></span><span class="pill">Niz: ${who.streak}${who.streak>=2?' · ×2':''}</span><span class="pill" id="tl">${left}s</span></div>
+<div class="timer"><i id="bar" style="width:${left/T*100}%"></i></div>
+<p class="q">${esc(q.q)}</p><div class="opts">${q.o.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div id="fb"></div>${ctrl()}`;
+bindCtrl();
+const bs=[...v.querySelectorAll('.opt')];
+bs.forEach(b=>b.onclick=()=>pick(b.textContent,bs));
+if(!answered)tick=setInterval(()=>{left--;$('tl').textContent=left+'s';$('bar').style.width=left/T*100+'%';if(left<=0)pick(null,bs)},1000);
+}
+function pick(a,bs){
+if(answered)return;answered=true;clearInterval(tick);
+const {who,q}=cur(),ok=a===q.a;let pts=0;
+if(ok){who.streak++;who.right++;pts=(100+left*5)*(who.streak>=3?2:1);who.score+=pts}else who.streak=0;
+who.log.push([q.q,q.a,a,ok]);markMiss(q.k,ok);
+bs.forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add('ok');else if(b.textContent===a)b.classList.add('bad')});
+$('sc').textContent=who.score;
+const tak=S.mode=='tak',last=tak?C.i+1>=C.items.length:S.i+1>=S.n;
+let nxt=last?'Pogledaj rezultat':'Sljedeće pitanje';
+if(tak&&!last)nxt='Sljedeći igrač: '+C.players[(C.i+1)%C.players.length].n;
+$('fb').innerHTML=`<div class="exp"><b>${ok?'Tačno! +'+pts:a===null?'Isteklo vrijeme.':'Netačno.'}</b> ${esc(q.e)}<div class="src">Izvor: ${esc(q.s)}</div></div><div class="row"><button class="pri" id="nx">${esc(nxt)}</button></div>`;
+$('nx').onclick=()=>{left=T;answered=false;
+if(tak){C.i++;C.stage=C.i>=C.items.length?'end':'ready'}else{S.i++;if(S.i>=S.n)S.stage='end'}
+render()};
+$('nx').focus();
+}
+
+/* takmičenje */
+function tSetup(){
+const saved=Object.keys(loadP()).filter(n=>!C.players.some(p=>p.n==n));
+v.innerHTML=`<p class="q" style="margin-bottom:6px">Takmičenje</p><p style="color:var(--mut);margin:0">Igrači odgovaraju na smjenu na istom uređaju. Na kraju se vidi rang lista, a rezultat se upisuje svakom igraču.</p>
+<h2>Igrači (${C.players.length}/8)</h2>${C.players.length?'<p style="color:var(--mut);margin:0;font-size:14px">Dodirni ime da ga ukloniš.</p>':''}
+<div class="chips">${C.players.map((p,i)=>`<button class="chip on" data-r="${i}" aria-label="Ukloni ${esc(p.n)}">${esc(p.n)} ✕</button>`).join('')||'<span style="color:var(--mut)">Dodaj najmanje dva igrača.</span>'}</div>
+${C.players.length?`<button class="lnk" id="clr">${arm=='clr'?'Sigurno ukloniti sve?':'Ukloni sve igrače'}</button>`:''}
+<form class="add" id="af"><input type="text" id="pn" maxlength="24" placeholder="Ime igrača" aria-label="Ime igrača"><button class="tab" type="submit">Dodaj</button></form>
+${saved.length?`<div class="chips"><span style="color:var(--mut);align-self:center">Raniji igrači:</span>${saved.map(n=>`<button class="chip" data-a="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''}
+<h2>Oblast</h2>${catBtns(C.cat)}
+<h2>Pitanja po igraču</h2><div class="chips">${[3,5,10].map(n=>`<button class="chip ${C.per==n?'on':''}" data-p="${n}">${n}</button>`).join('')}</div>
+<div style="margin-top:20px"><button class="pri" id="tgo" ${C.players.length<2?'disabled style="opacity:.5"':''}>Počni takmičenje</button></div>`;
+const add=n=>{n=n.trim();if(n&&C.players.length<8&&!C.players.some(p=>p.n.toLowerCase()==n.toLowerCase()))C.players.push({n});render();$('pn')?.focus()};
+if($('clr'))$('clr').onclick=()=>{if(arm=='clr'){C.players=[];arm=''}else{arm='clr';setTimeout(()=>{if(arm=='clr'){arm='';render()}},4000)}render()};
+$('af').onsubmit=e=>{e.preventDefault();add($('pn').value)};
+v.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>add(b.dataset.a));
+v.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{C.players.splice(+b.dataset.r,1);render()});
+v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{C.per=+b.dataset.p;render()});
+v.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{C.cat=b.dataset.c;render()});
+$('tgo').onclick=()=>{if(C.players.length<2)return;tStart()};
+}
+function tStart(){
+C.players.forEach(p=>Object.assign(p,{score:0,right:0,streak:0,log:[]}));
+C.items=build(C.cat,C.per*C.players.length);C.i=0;C.stage='ready';C.saved=0;render();
+}
+function board(){
+const s=[...C.players].sort((a,b)=>b.score-a.score),mx=Math.max(1,...s.map(p=>p.score));
+return `<div class="rank">${s.map((p,i)=>`<div class="rk ${p.score===s[0].score&&p.score>0?'w':''}"><span class="n">${s.findIndex(x=>x.score===p.score)+1}.</span><div><b>${esc(p.n)}</b> <span style="color:var(--mut);font-size:14px">tačno: ${p.right}</span><div class="bar"><i style="width:${p.score/mx*100}%"></i></div></div><span class="p">${p.score}</span></div>`).join('')}</div>`;
+}
+function tReady(){
+const P=C.players.length,p=C.players[C.i%P];
+v.innerHTML=`<p style="margin:0;color:var(--mut)">${esc(catName(C.cat))} · pitanje ${Math.floor(C.i/P)+1} od ${C.per}</p><p style="margin:14px 0 0">Na redu je</p><div class="who">${esc(p.n)}</div>
+<button class="pri" id="rdy">Spreman sam</button>${C.i?board():''}${ctrl()}`;
+bindCtrl();
+$('rdy').onclick=()=>{C.stage='play';left=T;answered=false;render()};$('rdy').focus();
+}
+function tEnd(){
+const top=Math.max(...C.players.map(p=>p.score)),win=C.players.filter(p=>p.score===top&&top>0);
+if(!C.saved){C.players.forEach(p=>saveResult(p.n,p.score,p.right,C.per,win.includes(p)));C.saved=1}
+v.innerHTML=`<p style="margin:0;color:var(--mut)">Kraj takmičenja · ${esc(catName(C.cat))}</p>
+<div class="who">${win.length?(win.length>1?'Neriješeno: ':'Pobjednik: ')+win.map(p=>esc(p.n)).join(' i '):'Nema pobjednika'}</div>
+${board()}
+<button class="pri" id="rev">Revanš</button> <button class="tab" id="new">Novi igrači</button>
+<details><summary>Pregled odgovora</summary>${C.players.map(p=>`<h2>${esc(p.n)}</h2>${review(p.log)}`).join('')}</details>`;
+$('rev').onclick=tStart;$('new').onclick=()=>{C.stage='setup';render()};
+}
+
+/* igrači */
+function players(){
+const P=loadP(),rows=Object.entries(P).sort((a,b)=>b[1].pts-a[1].pts);
+v.innerHTML=`<p class="q" style="margin-bottom:6px">Rang lista igrača</p><p style="color:var(--mut);margin:0">Svaki završeni kviz i takmičenje upisuju se ovdje. Podaci su sačuvani u ovom pregledniku na ovom uređaju.</p>
+${rows.length?`<div class="scroll" style="margin-top:16px"><table style="min-width:640px"><thead><tr><th>#</th><th>Igrač</th><th>Bodovi ukupno</th><th>Najbolji</th><th>Igara</th><th>Tačnost</th><th>Pobjede</th><th>Zadnji put</th><th></th></tr></thead><tbody>
+${rows.map(([n,p],i)=>`<tr><td>${i+1}</td><td><b>${esc(n)}</b></td><td>${p.pts}</td><td>${p.best}</td><td>${p.g}</td><td>${p.a?Math.round(p.r/p.a*100):0}%</td><td>${p.w}</td><td>${esc(p.last)}</td><td><button class="lnk" data-d="${esc(n)}">${delArm===n?'Sigurno obrisati?':'Obriši'}</button></td></tr>`).join('')}</tbody></table></div>`
+:'<p style="margin-top:16px">Još nema igrača. Upiši ime prije kviza ili pokreni takmičenje.</p>'}`;
+v.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const n=b.dataset.d;if(delArm===n){const P=loadP();delete P[n];store.set('zk-players',P);delArm=''}else delArm=n;render()});
+}
+
+/* učenje */
+const QL=[["Broj sura","Kur'an ima 114 sura, od El-Fatihe do En-Nasa."],["Prva sura","El-Fatiha (Pristup) je prva sura u Mushafu."],["Najduža sura","El-Bekare (Krava) je najduža sura, sa 286 ajeta."],["Sura El-Fatiha","El-Fatiha ima sedam ajeta."],["Posljednja sura","En-Nas (Ljudi) je 114. i posljednja sura u Mushafu."],["Sura El-Ihlas","El-Ihlas ima četiri ajeta."],["Sura bez Bismille","Et-Tevba je jedina sura koja ne počinje s Bismillom."],["Sura Merjem","Sura Merjem nazvana je po Merjemi, majci Isaa a.s."],["Ajetul-kursija","Ajetul-kursija je 255. ajet sure El-Bekare."],["Džuzovi","Kur'an je radi učenja podijeljen na 30 džuzova."],["Pet temelja islama","Islam je izgrađen na pet temelja: šehadetu, namazu, zekatu, postu ramazana i hadžu."],["Šest imanskih šarta","Vjerovanje u Allaha, Njegove meleke, knjige, poslanike, Sudnji dan i kader."],["Mjesec posta","Ramazan je mjesec u kojem je počelo objavljivanje Kur'ana i u kojem se posti."],["Noć Kadr","Lejletul-kadr je bolja od hiljadu mjeseci."],["Pet dnevnih namaza","Pet dnevnih namaza propisano je u noći Miradža."],["Prva objava","Prvo su objavljeni početni ajeti sure El-Alek: „Čitaj, u ime Gospodara tvoga…”"],["Kibla","Muslimani se u namazu okreću prema Kabi u Mekki."],["Abdest","Prije namaza uzima se abdest: pranje lica, ruku do laktova, potiranje glave i pranje nogu."],["Junus a.s.","Junusa a.s. progutala je velika riba, pa se pokajao Allahu."],["Gradnja Kabe","Ibrahim i Ismail a.s. podigli su temelje Kabe uz dovu."],["Zebur","Allah je Davudu a.s. dao Zebur."],["Indžil","Allah je Isau a.s. dao Indžil."],["Pečat poslanika","Muhammed a.s. je Allahov Poslanik i pečat vjerovjesnika."],["Hidžra","Poslanik a.s. učinio je hidžru iz Mekke u Medinu, a od nje se računa hidžretski kalendar."]];
+const HL=[
+["Nijet","Djela se vrednuju prema namjerama","„Djela se vrednuju samo prema namjerama i svakom čovjeku pripada samo ono što je naumio.”"],
+["Ljubav prema bratu","Znak potpunog imana","„Niko od vas neće potpuno vjerovati sve dok ne bude želio svome bratu ono što želi sebi.”"],
+["Ko je musliman","Sigurnost od jezika i ruke","„Musliman je onaj od čijeg su jezika i ruke sigurni muslimani.”"],
+["Čuvanje jezika","Govori dobro ili šuti","„Ko vjeruje u Allaha i Sudnji dan, neka govori dobro ili neka šuti.”"],
+["Savjet o srdžbi","Kratak savjet, više puta ponovljen","Jedan čovjek je rekao Poslaniku a.s.: „Posavjetuj me.” On mu je rekao: „Ne ljuti se.” Čovjek je to ponovio više puta, a on je svaki put odgovarao: „Ne ljuti se.”"],
+["Učenje Kur'ana","Najbolji među ljudima","„Najbolji od vas je onaj ko nauči Kur'an i podučava mu druge.”"],
+["Čistoća","Pola imana","„Čistoća je pola imana.”"],
+["Lijepa riječ","I riječ može biti sadaka","„Lijepa riječ je sadaka.”"],
+["Post ramazana","Oprost prethodnih grijeha","„Ko posti ramazan iz vjerovanja i nadajući se Allahovoj nagradi, bit će mu oprošteni njegovi prethodni grijesi.”"],
+["Namaz u džematu","Dvadeset sedam stepeni više","„Namaz u džematu vrjedniji je od namaza pojedinca za dvadeset sedam stepeni.”"],
+["Šta Allah gleda","Srce i djela, a ne izgled","„Allah ne gleda u vaše likove ni u vaše imetke, nego gleda u vaša srca i vaša djela.”"],
+["Upućivanje na dobro","Ista nagrada kao za djelo","„Ko ukaže na dobro, ima nagradu kao i onaj ko ga učini.”"],
+["Djela nakon smrti","Tri stvari koje ne prestaju","„Kad čovjek umre, prestaju njegova djela osim triju: trajne sadake, znanja od kojeg se ima koristi i dobrog djeteta koje za njega dovi.”"],
+["Prava snaga","Savladati sebe u srdžbi","„Nije jak onaj ko obara druge u hrvanju, nego je jak onaj ko se savlada kad se rasrdi.”"],
+["Milost","Milost se vraća milošću","„Ko ne bude milostiv, prema njemu neće biti milosti.”"],
+["Allahova lijepa imena","Devedeset devet imena","„Allah ima devedeset devet imena, stotinu manje jedno. Ko ih pobroji, ući će u Džennet.”"],
+["Halal i haram","Čuvanje od sumnjivog","„Halal je jasan i haram je jasan, a između njih su sumnjive stvari koje mnogi ljudi ne znaju. Ko se sačuva sumnjivog, sačuvao je svoju vjeru i čast.”"],
+["Vjera je savjet","Iskrenost prema svima","„Vjera je savjet.” Upitali smo: „Prema kome?” Rekao je: „Prema Allahu, Njegovoj Knjizi, Njegovom Poslaniku, vođama muslimana i svim muslimanima.”"],
+["Dvije drage riječi","Posljednji hadis u Buharijinom Sahihu","„Dvije riječi su lahke na jeziku, teške na vagi i drage Milostivom: Subhanallahi ve bihamdihi, subhanallahil-azim.”"],
+["Stid","Ogranak imana","„Iman ima više od šezdeset ogranaka (u Muslimovoj predaji: više od sedamdeset), a stid je ogranak imana.”"],
+["Ustrajnost","Malo, ali stalno","„Allahu su najdraža djela ona koja su stalna, makar bila mala.”"],
+["Olakšavanje","Ne odbijajte ljude","„Olakšavajte, a ne otežavajte; radujte, a ne odbijajte.”"],
+["Imam Buhari","Sakupljač Sahiha el-Buhari","Muhammed ibn Ismail el-Buhari (umro 256. h.g.) sakupio je Sahih el-Buhari, najpoznatiju zbirku vjerodostojnih hadisa."],
+["Imam Muslim","Sakupljač Sahiha Muslim","Muslim ibn el-Hadždžadž (umro 261. h.g.), učenik imama Buharije, sakupio je zbirku Sahih Muslim."],
+["Zabrana varanja","Ko vara, nije od nas","„Ko nas vara, nije od nas.”"],
+["Loše mišljenje","Sumnjičenje je najlažniji govor","„Čuvajte se sumnjičenja, jer je sumnjičenje najlažniji govor.”"],
+["Selam","Put do međusobne ljubavi","„Nećete ući u Džennet dok ne budete vjerovali, a nećete vjerovati dok se ne budete voljeli. Hoćete li da vas uputim na nešto što, kad budete činili, zavoljet ćete se? Širite selam među sobom.”"],
+["Prava muslimana","Pet dužnosti prema bratu","„Pravo muslimana nad muslimanom je pet stvari: odgovoriti na selam, obići bolesnog, ispratiti dženazu, odazvati se pozivu i nazdraviti onome ko kihne.”"],
+["Put do Dženneta","Trud naspram strasti","„Vatra je okružena strastima, a Džennet je okružen onim što je duši teško.”"],
+["Traženje znanja","Put prema Džennetu","„Ko krene putem tražeći znanje, Allah će mu olakšati put do Dženneta.”"],
+["Dobro djelo","Svako dobro je sadaka","„Svako dobro djelo je sadaka.”"],
+["Davanje","Gornja ruka je bolja","„Gornja ruka je bolja od donje ruke.” Gornja je ona koja daje, a donja ona koja traži."],
+["Allahova hladovina","Sedmorica na Sudnjem danu","„Sedmoricu će Allah zakloniti Svojom hladovinom na Dan kad ne bude druge hladovine osim Njegove: pravednog vladara, mladića koji je odrastao u ibadetu Allahu, čovjeka čije je srce vezano za džamije, dvojicu koji se vole radi Allaha…”"],
+["Namaz","Granica vjere","„Između čovjeka i širka i kufra je ostavljanje namaza.”"],
+["Lijep ahlak","Mjerilo najboljih","„Najbolji od vas su oni koji imaju najljepši ahlak.”"],
+["Bratstvo vjernika","Kao jedna građevina","„Vjernik je prema vjerniku kao građevina čiji dijelovi jedni druge podupiru.” Pritom je isprepleo prste."],
+["Zajedništvo","Kao jedno tijelo","„Primjer vjernika u njihovoj međusobnoj ljubavi, samilosti i suosjećanju je kao primjer jednog tijela: kad jedan njegov dio oboli, cijelo tijelo bdije i grozniči.”"],
+["Džamije","Najdraža mjesta Allahu","„Allahu su najdraža mjesta džamije, a najmrža su Mu pijace.”"],
+["Misvak","Sunnet pri svakom namazu","„Da ne otežam svom ummetu, naredio bih im da koriste misvak pri svakom namazu.”"],
+["Gradnja džamije","Kuća u Džennetu","„Ko sagradi džamiju tražeći Allahovo zadovoljstvo, Allah će mu sagraditi kuću u Džennetu.”"],
+["Kraj sure El-Bekare","Dovoljni onome ko ih uči noću","„Ko noću prouči posljednja dva ajeta sure El-Bekare, bit će mu dovoljna.”"],
+["Sura El-Ihlas","Trećina Kur'ana","O suri „Kul huvallahu ehad” Poslanik a.s. je rekao: „Tako mi Onoga u čijoj je ruci moja duša, ona je jednaka trećini Kur'ana.”"],
+["Sadaka","Ne umanjuje imetak","„Sadaka ne umanjuje imetak. Allah robu koji prašta samo povećava ugled, a ko se ponizi radi Allaha, Allah ga uzdigne.”"],
+["Rodbinske veze","Opomena onome ko ih prekida","„Neće ući u Džennet onaj ko prekida rodbinske veze.”"],
+["Rodbinske veze","Šira opskrba i duži život","„Ko želi da mu se proširi opskrba i produži život, neka održava rodbinske veze.”"],
+["Sabah i ikindija","Dva hladna namaza","„Ko klanja dva hladna namaza, ući će u Džennet.” To su sabah i ikindija."],
+["Mijenjanje lošeg","Rukom, jezikom, srcem","„Ko od vas vidi nešto loše, neka to promijeni svojom rukom; ako ne može, onda jezikom; a ako ne može, onda srcem, a to je najslabiji iman.”"],
+["Ljepota","Allah voli ljepotu","„Allah je lijep i voli ljepotu.”"],
+["Petak (džuma)","Najbolji dan","„Najbolji dan u kojem izlazi sunce je petak: tog dana je stvoren Adem, tog dana je uveden u Džennet i tog dana je iz njega izveden.”"],
+["Zikr","Oprost grijeha","„Ko kaže ‘Subhanallahi ve bihamdihi’ sto puta u danu, bit će mu oprošteni grijesi, makar ih bilo koliko morske pjene.”"]];
+function learnItems(c){
+if(c=='ime')return NM.map((x,i)=>({k:'ime:'+i,n:i+1,f:x[0],a:x[1]}));
+if(c=='had')return H.map((q,i)=>({k:q[0],n:i+1,f:HL[i][0],p:HL[i][1],x:HL[i][2],s:q[4]}));
+return Q.map((q,i)=>({k:q[0],n:i+1,f:QL[i][0],x:QL[i][1],s:q[4]}));
+}
+const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj');
+function learn(){
+if(S.cat=='mix')S.cat='isl';
+const nm=S.cat=='ime',cnt=new Set(getMiss()),L=learnItems(S.cat),mc=L.filter(x=>cnt.has(x.k)).length;
+v.innerHTML=`<div class="lc">${CATS.filter(c=>c[3]&&c[0]!='mix').map(c=>`<button class="tab" data-l="${c[0]}" aria-pressed="${S.cat==c[0]}">${c[1]}</button>`).join('')}</div>
+<div class="chips" role="group" aria-label="Prikaz">${[['kartice','Kartice'],['popis','Popis']].map(([k,l])=>`<button class="chip ${S.lv==k?'on':''}" data-v="${k}">${l}</button>`).join('')}</div>
+<div class="add"><input type="text" id="lq" value="${esc(S.lq)}" placeholder="Pretraži po riječi ili izvoru" aria-label="Pretraga"></div>
+${mc?`<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="lm" ${S.lm?'checked':''} style="width:20px;height:20px"> Prikaži samo ono što sam pogriješio u kvizu (${mc})</label>`:''}
+<p id="lc" style="color:var(--mut);margin:6px 0 0"></p>
+${nm?`<p class="src" style="margin:4px 0 0">Izvor: ${esc(NSRC)}</p>`:''}
+<div id="ll"></div>`;
+const draw=()=>{
+const t=norm(S.lq.trim()),f=L.filter(x=>(!S.lm||cnt.has(x.k))&&(!t||norm([x.f,x.a,x.p,x.x,x.s].join(' ')).includes(t)));
+$('lc').textContent=`Prikazano ${f.length} od ${L.length}`;
+const ll=$('ll');
+if(S.lv=='kartice'){ll.className='';
+if(!f.length){ll.innerHTML='<p>Nema rezultata.</p>';return}
+S.li=Math.min(Math.max(S.li,0),f.length-1);const x=f[S.li],m=cnt.has(x.k);
+ll.innerHTML=`<div class="fc${m?' mi':''}"><div class="ft"><span>${S.li+1} / ${f.length}</span><p class="q">${esc(x.f)}</p>${x.p?`<p class="sub">${esc(x.p)}</p>`:''}</div><div class="fbk">${nm?`<div class="ans">${esc(x.a)}</div>`:`<p class="hx">${esc(x.x)}</p>`}${x.s?`<div class="src">Izvor: ${esc(x.s)}</div>`:''}${m?'<span class="tag">Za ponoviti</span>':''}</div></div>
+<div class="lnav"><button class="tab" id="pv">← Prethodna</button><button class="tab" id="nv">Sljedeća →</button></div>`;
+$('pv').onclick=()=>{S.li=(S.li-1+f.length)%f.length;draw()};$('nv').onclick=()=>{S.li=(S.li+1)%f.length;draw()};
+let sx=null;const fc=ll.querySelector('.fc');fc.ontouchstart=e=>sx=e.touches[0].clientX;fc.ontouchend=e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)(d<0?$('nv'):$('pv')).click()};
+return}
+ll.className=nm?'names':'llist';
+ll.innerHTML=f.length?f.map(x=>nm
+?`<div${cnt.has(x.k)?' class="mi"':''}><small>${x.n}.</small><b>${esc(x.f)}</b>${esc(x.a)}</div>`
+:`<article${cnt.has(x.k)?' class="mi"':''}><p class="lq"><span>${x.n}.</span> ${esc(x.f)}</p>${x.p?`<p class="la">${esc(x.p)}</p>`:''}<p class="le hx">${esc(x.x)}</p><p class="src">Izvor: ${esc(x.s)}</p>${cnt.has(x.k)?'<span class="tag">Za ponoviti</span>':''}</article>`).join('')
+:'<p>Nema rezultata.</p>';
+};
+draw();
+$('lq').oninput=e=>{S.lq=e.target.value;S.li=0;draw()};
+if($('lm'))$('lm').onchange=e=>{S.lm=e.target.checked;S.li=0;draw()};
+v.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.v;store.set('zk-view',S.lv);render()});
+v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.l;S.lq='';S.lm=false;S.li=0;render()});
+}
+document.addEventListener('keydown',e=>{if(S.mode=='uci'&&e.key=='ArrowRight')$('nv')?.click();if(S.mode=='uci'&&e.key=='ArrowLeft')$('pv')?.click()});
+document.querySelectorAll('nav .tab').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;arm='';render()});
+render();
+}
+</script>
+
+</body>
+</html>
