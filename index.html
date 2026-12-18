@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Znanje kviz</title>
 <meta name="claude:search" content="Edukativna igra-kviz na bosanskom jeziku s islamskim pitanjima o Kur'anu, poslanicima i šartima islama. Igrač bira između učenja kroz kartice i kviza na vrijeme s bodovima, nizom tačnih odgovora i najboljim rezultatom. Uz svaki odgovor naveden je izvor (sura i ajet ili broj hadisa). Smaragdno-zelena tema s geometrijskim uzorkom; Uključuje 99 Allahovih imena (Esmaul-husna) sa značenjima i kviz hadisa iz Buharije i Muslima; nalik na trivia ili quiz igru. Ima takmičarski način za više igrača na jednom uređaju, na smjenu, s rang listom.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e5a47">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -480,5 +484,6 @@ render();
 }
 </script>
 
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}</script>
 </body>
 </html>

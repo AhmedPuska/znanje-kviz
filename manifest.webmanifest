@@ -1,0 +1,17 @@
+{
+  "name": "Znanje kviz",
+  "short_name": "Znanje kviz",
+  "description": "Islamski kviz i učenje: osnove islama, 99 Allahovih imena i hadisi iz Buharije i Muslima.",
+  "lang": "bs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e5a47",
+  "theme_color": "#0e5a47",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
