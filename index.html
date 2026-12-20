@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Znanje kviz</title>
-<meta name="claude:search" content="Edukativna igra-kviz na bosanskom jeziku s islamskim pitanjima o Kur'anu, poslanicima i šartima islama. Igrač bira između učenja kroz kartice i kviza na vrijeme s bodovima, nizom tačnih odgovora i najboljim rezultatom. Uz svaki odgovor naveden je izvor (sura i ajet ili broj hadisa). Smaragdno-zelena tema s geometrijskim uzorkom; Uključuje 99 Allahovih imena (Esmaul-husna) sa značenjima i kviz hadisa iz Buharije i Muslima; nalik na trivia ili quiz igru. Ima takmičarski način za više igrača na jednom uređaju, na smjenu, s rang listom.">
+<meta name="claude:search" content="Edukativna igra-kviz na bosanskom jeziku s islamskim pitanjima o Kur'anu, poslanicima i šartima islama. Igrač bira između učenja kroz kartice i kviza na vrijeme s bodovima, nizom tačnih odgovora i najboljim rezultatom. Uz svaki odgovor naveden je izvor (sura i ajet ili broj hadisa). Smaragdno-zelena tema s geometrijskim uzorkom; Uključuje 99 Allahovih imena (Esmaul-husna) sa značenjima i kviz hadisa iz Buharije i Muslima; nalik na trivia ili quiz igru. Ima dio za pamćenje s ponavljanjem u razmacima (kao Anki) i dnevnim nizom, hadise za djecu, i takmičarski način za više igrača na jednom uređaju, na smjenu, s rang listom.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e5a47">
 <link rel="icon" href="icon-192.png">
@@ -82,6 +82,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 .fc .ans{font-size:24px;font-weight:700;color:var(--em);line-height:1.25}
 :root[data-theme=dark] .fc .ans{color:var(--gold)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fc .ans{color:var(--gold)}}
+.kd{background:var(--em2);border-radius:12px;padding:8px 12px;margin:0 0 10px!important;font-weight:500}
+.pbar{display:flex;height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:8px}.pbar i{display:block;height:100%;background:var(--em)}.pbar i.l{background:var(--gold)}
 .llist{display:grid;gap:10px;margin-top:14px}
 .llist article{border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
 .llist .lq{font-weight:700;margin:0;font-size:17px}.llist .lq span{color:var(--mut);font-weight:500}
@@ -115,13 +117,14 @@ ul.rev li.x{border-inline-start:5px solid var(--bad)}ul.rev li.v{border-inline-s
 <header>
 <svg class="pat" aria-hidden="true"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="15" y="15" width="30" height="30"/><rect x="15" y="15" width="30" height="30" transform="rotate(45 30 30)"/><circle cx="30" cy="30" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
 <div class="wrap">
-<div><h1>Znanje kviz</h1><p>Uči, igraj i provjeri znanje. Osnove islama, 99 Allahovih lijepih imena i hadisi iz Buharije i Muslima. Uz svaki odgovor stoji izvor.</p></div>
+<div><h1>Znanje kviz</h1><p>Uči, igraj i provjeri znanje. Osnove islama, 99 Allahovih lijepih imena, hadisi iz Buharije i Muslima i hadisi za djecu. Uz svaki odgovor stoji izvor.</p></div>
 <div class="best">Najbolji rezultat<b id="best">0</b></div>
 </div>
 </header>
 <main class="wrap">
 <nav>
 <button class="tab" data-m="kviz">Kviz</button>
+<button class="tab" data-m="pam">Pamćenje</button>
 <button class="tab" data-m="tak">Takmičenje</button>
 <button class="tab" data-m="uci">Učenje</button>
 <button class="tab" data-m="igr">Igrači</button>
@@ -212,7 +215,7 @@ const H=[
 const NM=[["Allah","Vlastito ime Uzvišenog Boga"],["Er-Rahman","Milostivi"],["Er-Rahim","Samilosni"],["El-Melik","Vladar"],["El-Kuddus","Sveti, čist od svake mahane"],["Es-Selam","Onaj koji daje mir i spas"],["El-Mu'min","Onaj koji daje sigurnost"],["El-Muhejmin","Onaj koji nad svim bdije"],["El-Aziz","Silni"],["El-Džebbar","Onaj čijoj se volji sve pokorava"],["El-Mutekebbir","Onaj kome pripada veličina"],["El-Halik","Stvoritelj"],["El-Bari","Onaj koji iz ničega stvara"],["El-Musavvir","Onaj koji oblik daje"],["El-Gaffar","Onaj koji mnogo prašta"],["El-Kahhar","Onaj koji sve nadvladava"],["El-Vehhab","Darovatelj"],["Er-Rezzak","Opskrbitelj"],["El-Fettah","Onaj koji otvara i presuđuje"],["El-Alim","Sveznajući"],["El-Kabid","Onaj koji uskraćuje"],["El-Basit","Onaj koji obilno daje"],["El-Hafid","Onaj koji spušta"],["Er-Rafi'","Onaj koji uzdiže"],["El-Muizz","Onaj koji daje čast"],["El-Muzill","Onaj koji ponižava"],["Es-Semi'","Onaj koji sve čuje"],["El-Besir","Onaj koji sve vidi"],["El-Hakem","Sudija"],["El-Adl","Pravedni"],["El-Latif","Dobrostivi, koji zna i najsitnije"],["El-Habir","Onaj koji je o svemu obaviješten"],["El-Halim","Blagi"],["El-Azim","Veličanstveni"],["El-Gafur","Onaj koji prašta"],["Eš-Šekur","Onaj koji nagrađuje i malo djelo"],["El-Alijj","Uzvišeni"],["El-Kebir","Veliki"],["El-Hafiz","Čuvar"],["El-Mukit","Onaj koji sve održava i hrani"],["El-Hasib","Onaj koji je dovoljan i svodi račun"],["El-Dželil","Onaj koji posjeduje uzvišenost"],["El-Kerim","Plemeniti"],["Er-Rekib","Onaj koji nadzire"],["El-Mudžib","Onaj koji se odaziva dovi"],["El-Vasi'","Sveobuhvatni"],["El-Hakim","Mudri"],["El-Vedud","Onaj koji voli svoje robove"],["El-Medžid","Slavni"],["El-Ba'is","Onaj koji proživljava"],["Eš-Šehid","Svjedok"],["El-Hakk","Istina"],["El-Vekil","Onaj kome se sve povjerava"],["El-Kavijj","Jaki"],["El-Metin","Čvrsti"],["El-Velijj","Zaštitnik"],["El-Hamid","Hvaljeni"],["El-Muhsi","Onaj koji sve zna na broj"],["El-Mubdi'","Onaj koji prvi put stvara"],["El-Muid","Onaj koji ponovo vraća"],["El-Muhji","Onaj koji oživljava"],["El-Mumit","Onaj koji usmrćuje"],["El-Hajj","Živi"],["El-Kajjum","Onaj koji sve održava"],["El-Vadžid","Onaj koji ništa ne oskudijeva"],["El-Madžid","Sveslavni"],["El-Vahid","Jedini"],["Es-Samed","Onaj kome se sve obraća"],["El-Kadir","Svemoćni"],["El-Muktedir","Onaj koji ima potpunu moć"],["El-Mukaddim","Onaj koji daje prednost"],["El-Muahhir","Onaj koji odgađa"],["El-Evvel","Prvi"],["El-Ahir","Posljednji"],["Ez-Zahir","Očiti"],["El-Batin","Skriveni"],["El-Vali","Upravitelj"],["El-Muteali","Svevišnji"],["El-Berr","Dobročinitelj"],["Et-Tevvab","Onaj koji prima pokajanje"],["El-Muntekim","Onaj koji kažnjava"],["El-Afuvv","Onaj koji briše grijehe"],["Er-Rauf","Sažaljivi"],["Malikul-mulk","Vlasnik svake vlasti"],["Zul-dželali vel-ikram","Posjednik veličanstva i plemenitosti"],["El-Muksit","Pravični"],["El-Džami'","Onaj koji sakuplja"],["El-Ganijj","Neovisni"],["El-Mugni","Onaj koji obogaćuje"],["El-Mani'","Onaj koji sprečava"],["Ed-Darr","Onaj koji daje štetu po Svojoj mudrosti"],["En-Nafi'","Onaj koji daje korist"],["En-Nur","Svjetlo"],["El-Hadi","Onaj koji upućuje"],["El-Bedi'","Tvorac bez uzora"],["El-Baki","Vječni"],["El-Varis","Onaj koji sve nasljeđuje"],["Er-Rešid","Onaj koji sve pravilno usmjerava"],["Es-Sabur","Strpljivi"]];
 const NSRC="Broj imena: Buhari br. 2736, Muslim br. 2677; popis: Tirmizi br. 3507";
 const NMQ=NM.slice(1).map((x,i)=>i+1);
-const CATS=[["isl","Osnove islama","Kur'an, šarti, poslanici",1],["ime","Allahova lijepa imena","99 imena i njihova značenja",1],["had","Hadisi","Buhari i Muslim",1],["mix","Sve oblasti","Mješovita pitanja",1],["geo","Geografija","Uskoro",0],["mat","Matematika","Uskoro",0]];
+const CATS=[["isl","Osnove islama","Kur'an, šarti, poslanici",1],["ime","Allahova lijepa imena","99 imena i njihova značenja",1],["had","Hadisi","Buhari i Muslim",1],["kid","Hadisi za djecu","Kratki hadisi za mališane",1],["mix","Sve oblasti","Mješovita pitanja",1],["geo","Geografija","Uskoro",0],["mat","Matematika","Uskoro",0]];
 const N=10,T=20;
 const $=i=>document.getElementById(i),v=$('view');
 const store={get(k,d){try{const x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
@@ -234,6 +237,7 @@ function pool(c){
 if(c=='ime')return NMQ.map(i=>()=>nameQ(i));
 if(c=='isl')return Q.map(q=>()=>fromArr(q));
 if(c=='had')return H.map(q=>()=>fromArr(q));
+if(c=='kid')return KID.map(i=>()=>fromArr(H[i]));
 return [...pool('isl'),...pool('had'),...shuf(pool('ime')).slice(0,24)];
 }
 function build(c,n){const p=pool(c),out=[];let b=[];while(out.length<n){if(!b.length)b=shuf(p);out.push(b.pop()())}return out}
@@ -263,10 +267,94 @@ const act=(id,fn)=>{const e=$(id);if(e)e.onclick=()=>{if(arm!==id){arm=id;render
 act('cBack',()=>{if(t)C.stage='setup';else S.stage='start'});
 act('cRe',()=>{if(t){tStart();return}Object.assign(S,{saved:0,stage:'play',items:build(S.cat,N),n:N,i:0,score:0,streak:0,right:0,log:[]})});
 }
+/* hadisi za djecu */
+const KID=[1,2,3,4,5,6,7,13,14,20,21,26,27,29,30,31,34,36,47];
+const KD=["Kad dobiješ nešto lijepo, poželi isto i svom drugu.","Ne vrijeđaj riječima i ne udaraj druge.","Prije nego što nešto kažeš, pitaj se je li to lijepo.","Kad se naljutiš, zastani, udahni i smiri se.","Uči Kur'an i pomozi drugima da ga nauče.","Peri ruke i zube i drži svoje stvari urednim.","Reci „hvala”, „izvoli” i „oprosti”. I to je sadaka.","Jak si kad se smiriš, a ne kad se svađaš.","Budi blag prema mlađima, starijima i životinjama.","Bolje malo dobra svaki dan nego mnogo pa ništa.","Pomaži drugima i nemoj im otežavati.","Nazovi selam drugovima i porodici.","Obiđi bolesnog druga i odgovori na selam.","Kad učiš u školi i mektebu, na lijepom si putu.","Svako dobro djelo, i ono malo, vrijedi.","Lijepo je dijeliti s drugima.","Budi ljubazan, pošten i strpljiv.","Kad je nekome teško, budi uz njega i pomozi mu.","Budi uredan i lijepo se obuci."];
+
+/* pamćenje (ponavljanje u razmacima, po uzoru na Anki i Duolingo) */
+const IV=[0,1,3,7,16,35],LEARNED=4;
+const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+const DECKS={
+ime:{t:"Allahova lijepa imena",keys:()=>NM.map((_,i)=>'ime:'+i)},
+kid:{t:"Hadisi za djecu",keys:()=>KID.map(i=>'h:'+i)},
+had:{t:"Hadisi",keys:()=>H.map((_,i)=>'h:'+i)},
+isl:{t:"Osnove islama",keys:()=>Q.map((_,i)=>'q:'+i)}
+};
+const srsAll=()=>store.get('zk-srs',{});
+const srs=d=>srsAll()[d]||{};
+function srsSet(d,k,v){const A=srsAll();(A[d]=A[d]||{})[k]=v;store.set('zk-srs',A)}
+function memQ(k){const i=+k.split(':')[1];if(k[0]=='i')return nameQ(i);return fromArr(k[0]=='h'?H[i]:Q[i])}
+function memCard(k,d){const i=+k.split(':')[1];
+if(k[0]=='i')return{f:NM[i][0],p:'',x:NM[i][1],big:1};
+if(k[0]=='q')return{f:QL[i][0],p:'',x:QL[i][1],s:Q[i][4]};
+const j=KID.indexOf(i);return{f:HL[i][0],p:HL[i][1],x:HL[i][2],s:H[i][4],dd:d=='kid'&&j>=0?KD[j]:''}}
+function deckStat(d){const s=srs(d),ks=DECKS[d].keys(),t=today();let n=0,l=0,due=0;
+ks.forEach(k=>{const x=s[k];if(!x)n++;else{if(x.b>=LEARNED)l++;if(x.due<=t)due++}});return{all:ks.length,nw:n,learned:l,learning:ks.length-n-l,due}}
+let M={stage:'home',deck:store.get('zk-mdeck','ime'),per:store.get('zk-mper',5),q:[],i:0,ok:0,bad:0,ans:false,qq:null};
+function memHome(){
+const st=store.get('zk-streak',{last:0,c:0}),t=today(),sc=st.last>=t-1?st.c:0,s=deckStat(M.deck),nd=store.get('zk-mnew',{}),ndone=nd.day==t?(nd[M.deck]||0):0,nw=Math.min(Math.max(M.per-ndone,0),s.nw);
+v.innerHTML=`<p class="q" style="margin-bottom:6px">Pamćenje</p><p style="color:var(--mut);margin:0">Svaki dan malo: novo gradivo plus ponavljanje onoga što zaboravljaš. Što bolje znaš, to se rjeđe ponavlja (1, 3, 7, 16 pa 35 dana).</p>
+<div class="hud" style="margin-top:14px"><span class="pill g">Niz: ${sc} ${sc==1?'dan':'dana'}</span>${st.last==t?'<span class="pill">Današnje učenje završeno</span>':''}</div>
+<div class="cats">${Object.entries(DECKS).map(([k,d])=>{const x=deckStat(k);return`<button class="cat" data-d="${k}" aria-pressed="${M.deck==k}"><b>${d.t}</b><span>Naučeno ${x.learned} od ${x.all}</span><div class="pbar"><i style="width:${x.learned/x.all*100}%"></i><i class="l" style="width:${x.learning/x.all*100}%"></i></div></button>`}).join('')}</div>
+<div class="rank" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="rk" style="display:block"><span style="color:var(--mut)">Naučeno</span><div class="p">${s.learned}</div></div>
+<div class="rk" style="display:block"><span style="color:var(--mut)">U učenju</span><div class="p">${s.learning}</div></div>
+<div class="rk" style="display:block"><span style="color:var(--mut)">Još nije počelo</span><div class="p">${s.nw}</div></div></div>
+<h2>Novih po danu</h2><div class="chips">${[3,5,10].map(n=>`<button class="chip ${M.per==n?'on':''}" data-n="${n}">${n}</button>`).join('')}</div>
+<p style="margin:18px 0 10px">Danas: <b>${s.due}</b> za ponoviti i <b>${nw}</b> novih.</p>
+${s.due+nw?'<button class="pri" id="mgo">Počni današnje učenje</button>':`<p><b>Za danas je sve gotovo.</b> Vrati se sutra na ponavljanje.</p>${s.nw?`<button class="tab" id="mmore">Nauči još ${Math.min(M.per,s.nw)} novih</button>`:''}`}
+${s.learned+s.learning?`<div style="margin-top:14px"><button class="lnk" id="mrs">${arm=='mrs'?'Sigurno obrisati napredak ove oblasti?':'Kreni ispočetka s ovom oblasti'}</button></div>`:''}`;
+v.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{M.deck=b.dataset.d;store.set('zk-mdeck',M.deck);render()});
+v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{M.per=+b.dataset.n;store.set('zk-mper',M.per);render()});
+if($('mrs'))$('mrs').onclick=()=>{if(arm=='mrs'){const A=srsAll();delete A[M.deck];store.set('zk-srs',A);arm=''}else{arm='mrs';setTimeout(()=>{if(arm=='mrs'){arm='';render()}},4000)}render()};
+const go=lim=>{
+const sd=srs(M.deck),ks=DECKS[M.deck].keys(),tt=today();
+const due=shuf(ks.filter(k=>sd[k]&&sd[k].due<=tt)).map(k=>({k,ph:'ask'}));
+const fresh=ks.filter(k=>!sd[k]).slice(0,lim).flatMap(k=>[{k,ph:'learn'},{k,ph:'ask',nw:1}]);
+const N2=store.get('zk-mnew',{});if(N2.day!==tt){for(const k in N2)delete N2[k];N2.day=tt}N2[M.deck]=(N2[M.deck]||0)+fresh.length/2;store.set('zk-mnew',N2);
+Object.assign(M,{stage:'run',q:[...fresh,...due],i:0,ok:0,bad:0,ans:false,qq:null,seen:{}});render()};
+if($('mgo'))$('mgo').onclick=()=>go(nw);if($('mmore'))$('mmore').onclick=()=>go(M.per);
+}
+function memRun(){
+const it=M.q[M.i],tot=M.q.length,pct=M.i/tot*100;
+const head=`<div class="hud"><span class="pill">${esc(DECKS[M.deck].t)}</span><span class="pill">${M.i+1} / ${tot}</span><span class="pill">Tačno: ${M.ok}</span></div><div class="timer"><i style="width:${pct}%"></i></div>`;
+if(it.ph=='learn'){const c=memCard(it.k,M.deck);
+v.innerHTML=head+`<p style="margin:0 0 8px;color:var(--mut)">Novo za tebe. Pročitaj pažljivo, pa provjeri da li si zapamtio.</p>
+<div class="fc"><div class="ft"><p class="q">${esc(c.f)}</p>${c.p?`<p class="sub">${esc(c.p)}</p>`:''}</div><div class="fbk">${c.big?`<div class="ans">${esc(c.x)}</div>`:`<p class="hx">${esc(c.x)}</p>`}${c.dd?`<p class="kd">Za tebe: ${esc(c.dd)}</p>`:''}${c.s?`<div class="src">Izvor: ${esc(c.s)}</div>`:''}</div></div>
+<div class="row"><button class="pri" id="mnx">Zapamtio sam, provjeri me</button></div>${memCtl()}`;
+$('mnx').onclick=()=>{M.i++;M.qq=null;render()};$('mnx').focus();bindMemCtl();return}
+const q=M.qq||(M.qq=memQ(it.k));
+v.innerHTML=head+`<p class="q">${esc(q.q)}</p><div class="opts">${q.o.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div id="fb"></div>${memCtl()}`;
+const bs=[...v.querySelectorAll('.opt')];
+bs.forEach(b=>b.onclick=()=>{if(M.ans)return;M.ans=true;const ok=b.textContent===q.a;
+bs.forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+const sd=srs(M.deck),cur=sd[it.k],tt=today();
+if(!M.seen[it.k]){M.seen[it.k]=1;
+if(ok){const nb=Math.min((cur?cur.b:0)+1,5);srsSet(M.deck,it.k,{b:nb,due:tt+IV[nb]});M.ok++}
+else{srsSet(M.deck,it.k,{b:1,due:tt+1});M.bad++;M.q.push({k:it.k,ph:'ask',again:1})}}
+else if(!ok)M.q.push({k:it.k,ph:'ask',again:1});
+markMiss(q.k,ok);
+$('fb').innerHTML=`<div class="exp"><b>${ok?(it.again?'Tačno, sad znaš!':'Tačno!'):'Netačno. Ovo ćeš ponoviti još jednom.'}</b> ${esc(q.e)}<div class="src">Izvor: ${esc(q.s)}</div></div><div class="row"><button class="pri" id="mnx">${M.i+1<M.q.length?'Dalje':'Završi'}</button></div>`;
+$('mnx').onclick=()=>{M.i++;M.ans=false;M.qq=null;if(M.i>=M.q.length){M.stage='end';const st=store.get('zk-streak',{last:0,c:0}),t=today();if(st.last!==t){st.c=st.last==t-1?st.c+1:1;st.last=t;store.set('zk-streak',st)}}render()};$('mnx').focus()});
+bindMemCtl();
+}
+const memCtl=()=>`<div class="chips" style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px"><button class="tab" id="mq">${arm=='mq'?'Sigurno? Dodirni ponovo':'← Prekini učenje'}</button></div>`;
+function bindMemCtl(){$('mq').onclick=()=>{if(arm!='mq'){arm='mq';render();setTimeout(()=>{if(arm=='mq'){arm='';render()}},4000);return}arm='';M.stage='home';M.ans=false;render()}}
+function memEnd(){
+const st=store.get('zk-streak',{c:1}),s=deckStat(M.deck);
+v.innerHTML=`<p style="margin:0;color:var(--mut)">Današnje učenje je završeno · ${esc(DECKS[M.deck].t)}</p><div class="who">Bravo!</div>
+<p>Tačno iz prve: <b>${M.ok}</b>, za ponoviti: <b>${M.bad}</b>. Niz učenja: <b>${st.c} ${st.c==1?'dan':'dana'}</b>.</p>
+<p>Naučeno ukupno: <b>${s.learned} od ${s.all}</b>. Sutra te čeka novo gradivo i ponavljanje.</p>
+<button class="pri" id="mh">U redu</button>`;
+$('mh').onclick=()=>{M.stage='home';render()};
+}
+function mem(){M.stage=='run'?memRun():M.stage=='end'?memEnd():memHome()}
+
 function tabs(){document.querySelectorAll('nav .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.mode))}
 function render(){
 tabs();clearInterval(tick);
 if(S.mode=='uci')return learn();
+if(S.mode=='pam')return mem();
 if(S.mode=='igr')return players();
 if(S.mode=='tak')return C.stage=='setup'?tSetup():C.stage=='ready'?tReady():C.stage=='play'?play():tEnd();
 S.stage=='start'?start():S.stage=='play'?play():end();
@@ -441,6 +529,7 @@ const HL=[
 function learnItems(c){
 if(c=='ime')return NM.map((x,i)=>({k:'ime:'+i,n:i+1,f:x[0],a:x[1]}));
 if(c=='had')return H.map((q,i)=>({k:q[0],n:i+1,f:HL[i][0],p:HL[i][1],x:HL[i][2],s:q[4]}));
+if(c=='kid')return KID.map((i,j)=>({k:H[i][0],n:j+1,f:HL[i][0],p:HL[i][1],x:HL[i][2],d:KD[j],s:H[i][4]}));
 return Q.map((q,i)=>({k:q[0],n:i+1,f:QL[i][0],x:QL[i][1],s:q[4]}));
 }
 const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj');
@@ -461,7 +550,7 @@ const ll=$('ll');
 if(S.lv=='kartice'){ll.className='';
 if(!f.length){ll.innerHTML='<p>Nema rezultata.</p>';return}
 S.li=Math.min(Math.max(S.li,0),f.length-1);const x=f[S.li],m=cnt.has(x.k);
-ll.innerHTML=`<div class="fc${m?' mi':''}"><div class="ft"><span>${S.li+1} / ${f.length}</span><p class="q">${esc(x.f)}</p>${x.p?`<p class="sub">${esc(x.p)}</p>`:''}</div><div class="fbk">${nm?`<div class="ans">${esc(x.a)}</div>`:`<p class="hx">${esc(x.x)}</p>`}${x.s?`<div class="src">Izvor: ${esc(x.s)}</div>`:''}${m?'<span class="tag">Za ponoviti</span>':''}</div></div>
+ll.innerHTML=`<div class="fc${m?' mi':''}"><div class="ft"><span>${S.li+1} / ${f.length}</span><p class="q">${esc(x.f)}</p>${x.p?`<p class="sub">${esc(x.p)}</p>`:''}</div><div class="fbk">${nm?`<div class="ans">${esc(x.a)}</div>`:`<p class="hx">${esc(x.x)}</p>${x.d?`<p class="kd">Za tebe: ${esc(x.d)}</p>`:''}`}${x.s?`<div class="src">Izvor: ${esc(x.s)}</div>`:''}${m?'<span class="tag">Za ponoviti</span>':''}</div></div>
 <div class="lnav"><button class="tab" id="pv">← Prethodna</button><button class="tab" id="nv">Sljedeća →</button></div>`;
 $('pv').onclick=()=>{S.li=(S.li-1+f.length)%f.length;draw()};$('nv').onclick=()=>{S.li=(S.li+1)%f.length;draw()};
 let sx=null;const fc=ll.querySelector('.fc');fc.ontouchstart=e=>sx=e.touches[0].clientX;fc.ontouchend=e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)(d<0?$('nv'):$('pv')).click()};
@@ -469,7 +558,7 @@ return}
 ll.className=nm?'names':'llist';
 ll.innerHTML=f.length?f.map(x=>nm
 ?`<div${cnt.has(x.k)?' class="mi"':''}><small>${x.n}.</small><b>${esc(x.f)}</b>${esc(x.a)}</div>`
-:`<article${cnt.has(x.k)?' class="mi"':''}><p class="lq"><span>${x.n}.</span> ${esc(x.f)}</p>${x.p?`<p class="la">${esc(x.p)}</p>`:''}<p class="le hx">${esc(x.x)}</p><p class="src">Izvor: ${esc(x.s)}</p>${cnt.has(x.k)?'<span class="tag">Za ponoviti</span>':''}</article>`).join('')
+:`<article${cnt.has(x.k)?' class="mi"':''}><p class="lq"><span>${x.n}.</span> ${esc(x.f)}</p>${x.p?`<p class="la">${esc(x.p)}</p>`:''}<p class="le hx">${esc(x.x)}</p>${x.d?`<p class="kd">Za tebe: ${esc(x.d)}</p>`:''}<p class="src">Izvor: ${esc(x.s)}</p>${cnt.has(x.k)?'<span class="tag">Za ponoviti</span>':''}</article>`).join('')
 :'<p>Nema rezultata.</p>';
 };
 draw();

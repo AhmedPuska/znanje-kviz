@@ -1,5 +1,5 @@
 // Znanje kviz: rad bez interneta. Kad promijenite aplikaciju, povećajte broj verzije.
-const CACHE = 'znanje-kviz-v1';
+const CACHE = 'znanje-kviz-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
